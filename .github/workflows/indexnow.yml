@@ -1,0 +1,26 @@
+# Signale les pages du site à Bing / Yandex / Seznam (IndexNow) après chaque mise à jour.
+name: Signaler aux moteurs (IndexNow)
+on:
+  push:
+    branches: [main]
+    paths: ['sitemap.xml', 'index.html', 'p/**', 'c/**', '.github/workflows/indexnow.yml']
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Attendre la mise en ligne
+        run: sleep 90
+      - name: Envoyer les adresses
+        run: |
+          python3 - <<'PY'
+          import re, json, urllib.request
+          urls = [u for u in re.findall(r'<loc>([^<]+)</loc>', open('sitemap.xml').read()) if '/images/' not in u]
+          body = json.dumps({'host': 'nervina.ma', 'key': '0cc7881d29e9480faca12639dcc87156', 'keyLocation': 'https://nervina.ma/0cc7881d29e9480faca12639dcc87156.txt', 'urlList': urls}).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, headers={'Content-Type': 'application/json; charset=utf-8'})
+          try:
+              r = urllib.request.urlopen(req, timeout=30); print('IndexNow', r.status, len(urls), 'adresses')
+          except urllib.error.HTTPError as e:
+              print('IndexNow', e.code, e.read()[:300]); raise SystemExit(e.code not in (200, 202))
+          PY
