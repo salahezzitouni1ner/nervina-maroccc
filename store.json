@@ -54,6 +54,20 @@
  ],
  "products": [
   {
+   "id": "mur-tv-pierre-bardage",
+   "title": "Mur TV Pierre & Bardage",
+   "price": 10000,
+   "old": 0,
+   "col": "tv",
+   "star": true,
+   "hidden": false,
+   "desc": "Ensemble mural complet : dalle effet pierre de 210 × 140 cm avec éclairage LED sur le contour, bardage bois de 90 cm du sol au plafond et meuble TV suspendu en noyer de 250 × 30 × 30 cm aux extrémités arrondies. Livraison et pose incluses. Dimensions et teintes adaptables à votre salon.",
+   "imgs": [
+    "images/card/mur-tv-pierre-bardage.webp",
+    "images/mur-tv-pierre-bardage-dimensions.webp"
+   ]
+  },
+  {
    "id": "table-basse-amazonica",
    "title": "Table basse Amazonica",
    "price": 4500,
