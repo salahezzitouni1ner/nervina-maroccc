@@ -153,8 +153,8 @@ def run(repo, g, s, assets=True):
     if vis:
         prices = sorted(p['price'] for p in vis); store['priceRange'] = f"{dh(prices[0])} – {dh(prices[-1])}".replace(' dh', ' MAD')
     colname = {c['id']: c['name'] for c in s['collections']}
-    title = 'Nervina Maroc | Meubles sur mesure : meubles TV, tables basses, chevets'
-    desc = 'Meubles faits main au Maroc : meubles TV en noyer, tables basses, tables à manger, consoles et tables de chevet, à vos dimensions. Livraison partout au Maroc, paiement en deux fois.'
+    title = 'Meubles sur mesure au Maroc : meubles TV, tables | Nervina'
+    desc = 'Meubles faits main à Casablanca : meubles TV en noyer, tables basses, tables à manger, consoles, chevets. Sur mesure, livrés partout au Maroc.'
     base = strip_head(g)
     VP = '<meta name="viewport" content="width=device-width, initial-scale=1">'
 
@@ -181,8 +181,13 @@ def run(repo, g, s, assets=True):
         img = og_product(repo, p)
         col = colname.get(p['col'], '')
         pt = f"{p['title']} sur mesure – {dh(p['price'])} | Nervina Maroc"
-        pd = (p.get('desc') or st.get('productDesc', ''))[:150].rstrip()
-        pd = f"{pd} {dh(p['price'])}, fait main au Maroc, sur mesure, livraison partout au Maroc."[:200]
+        if len(pt) > 62: pt = f"{p['title']} – {dh(p['price'])} | Nervina Maroc"
+        if len(pt) > 62: pt = f"{p['title']} – {dh(p['price'])} | Nervina"
+        tail = f" {dh(p['price'])}, fait main au Maroc, livré partout au Maroc."
+        pbase = re.sub(r'\s+', ' ', p.get('desc') or st.get('productDesc', '')).strip()
+        room = 158 - len(tail)
+        if len(pbase) > room: pbase = pbase[:room].rsplit(' ', 1)[0].rstrip(' ,;:–-') + '…'
+        pd = pbase + tail
         url = f"{SITE}/p/{p['id']}/"
         prod = {
             '@context': 'https://schema.org', '@type': 'Product', 'name': p['title'], 'description': p.get('desc') or st.get('productDesc', ''),
@@ -218,7 +223,7 @@ def run(repo, g, s, assets=True):
     for k, pg in s.get('pages', {}).items():
         url = f"{SITE}/{k}/"
         body = pg.get('body', '')
-        pdsc = PAGE_DESC.get(k) or re.sub(r'\s+', ' ', body)[:155]
+        pdsc = PAGE_DESC.get(k) or re.sub(r'\s+', ' ', body)[:155].rsplit(' ', 1)[0] + '…'
         extra = ''
         if k == 'faq':
             f = faq_ld(body)
