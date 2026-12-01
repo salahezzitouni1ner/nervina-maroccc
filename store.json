@@ -54,36 +54,6 @@
  ],
  "products": [
   {
-   "id": "mur-tv-signature-noyer",
-   "title": "Mur TV Signature Noyer",
-   "price": 16000,
-   "col": "tv",
-   "star": true,
-   "desc": "Habillage mural complet en noyer : panneau central en chevrons pour la TV, niches lumineuses LED de chaque côté et meuble bas suspendu rétroéclairé. Réalisé chez un client à Casablanca, conçu à vos dimensions.",
-   "imgs": [
-    "images/card/mur-tv-signature-noyer.webp",
-    "images/mur-tv-signature-noyer-1.webp",
-    "images/mur-tv-signature-noyer-2.webp",
-    "images/mur-tv-signature-noyer-3.webp"
-   ],
-   "old": 0,
-   "hidden": false
-  },
-  {
-   "id": "mur-tv-arche-lumineuse",
-   "title": "Mur TV Arche Lumineuse",
-   "price": 12000,
-   "col": "tv",
-   "star": true,
-   "desc": "Mur TV en arche à lames rainurées avec ruban LED intégré sur le contour, et meuble TV suspendu laqué crème. Une pièce lumineuse qui structure tout le salon, réalisée sur mesure.",
-   "imgs": [
-    "images/card/mur-tv-arche-lumineuse.webp",
-    "images/mur-tv-arche-lumineuse-1.webp"
-   ],
-   "old": 0,
-   "hidden": false
-  },
-  {
    "id": "table-basse-amazonica",
    "title": "Table basse Amazonica",
    "price": 4500,
@@ -424,24 +394,9 @@
    "star": false
   },
   {
-   "id": "meuble-tv-cannage-noyer",
-   "title": "Meuble TV Cannage Noyer",
-   "price": 4500,
-   "col": "tv",
-   "star": false,
-   "desc": "Meuble TV suspendu en noyer aux extrémités arrondies, avec deux portes en cannage naturel. Longueur, hauteur et teinte au choix.",
-   "imgs": [
-    "images/card/meuble-tv-cannage-noyer.webp",
-    "images/meuble-tv-cannage-noyer-1.webp",
-    "images/meuble-tv-cannage-noyer-2.webp"
-   ],
-   "old": 0,
-   "hidden": false
-  },
-  {
    "id": "table-basse-nuage",
    "title": "Table basse Nuage",
-   "price": 4900,
+   "price": 5500,
    "col": "tables",
    "star": true,
    "desc": "Table basse organique en noyer : plateau épais en forme de nuage posé sur des pieds sculptés arrondis. Une pièce forte pour un salon chaleureux, dimensions sur mesure.",
@@ -469,29 +424,15 @@
   },
   {
    "id": "coiffeuse-suspendue-noyer",
-   "title": "Coiffeuse suspendue Noyer & Crème",
-   "price": 5500,
+   "title": "Ensemble Coiffeuse Noyer & Crème",
+   "price": 8000,
    "col": "chambres",
    "star": false,
-   "desc": "Coiffeuse avec plateau suspendu en noyer et caisson à tiroirs laqué crème aux angles arrondis. Miroir rond laiton en option. Fabriquée à vos dimensions.",
+   "desc": "Ensemble complet : coiffeuse avec plateau suspendu en noyer, meuble de rangement à tiroirs laqué crème, pouf assorti et miroir rond cadre laiton. Fabriqué à vos dimensions.",
    "imgs": [
     "images/card/coiffeuse-suspendue-noyer.webp",
     "images/coiffeuse-suspendue-noyer-1.webp",
     "images/coiffeuse-suspendue-noyer-2.webp"
-   ],
-   "old": 0,
-   "hidden": false
-  },
-  {
-   "id": "dressing-chene-sur-mesure",
-   "title": "Dressing ouvert Chêne",
-   "price": 3500,
-   "col": "chambres",
-   "star": false,
-   "desc": "Dressing ouvert en chêne : étagères, penderies et rangement chaussures, conçu pour votre pièce. Prix indiqué pour un module de 1 m de large ; devis gratuit selon vos mesures.",
-   "imgs": [
-    "images/card/dressing-chene-sur-mesure.webp",
-    "images/dressing-chene-sur-mesure-1.webp"
    ],
    "old": 0,
    "hidden": false
