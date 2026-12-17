@@ -354,7 +354,7 @@
    "price": 3000,
    "old": 0,
    "col": "tv",
-   "desc": "Notre pièce signature : meuble TV suspendu aux extrémités arrondies, avec éclairage LED intégré en dessous. Trois longueurs au choix : 180 cm (2 800 dh), 200 cm (3 000 dh) ou 250 cm (3 500 dh), hauteur et profondeur 30 cm. Finitions au choix : noyer naturel, noyer clair, chêne clair, chêne foncé, blanc mat ou noir mat. Échantillons de finition disponibles sur demande.",
+   "desc": "Notre pièce signature : meuble TV suspendu aux extrémités arrondies, avec éclairage LED intégré en dessous. Hauteur et profondeur : 30 cm. Disponible en noyer ou en chêne.",
    "imgs": [
     "images/meuble-tv-arrondis-client-1.webp",
     "images/meuble-tv-arrondis-client-2.webp",
@@ -367,15 +367,15 @@
    "star": false,
    "sizes": [
     {
-     "label": "180",
+     "label": "180 cm",
      "price": 2800
     },
     {
-     "label": "200",
+     "label": "200 cm",
      "price": 3000
     },
     {
-     "label": "250",
+     "label": "250 cm",
      "price": 3500
     }
    ]
