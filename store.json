@@ -354,7 +354,7 @@
    "price": 3000,
    "old": 0,
    "col": "tv",
-   "desc": "Notre pièce signature : meuble TV suspendu aux extrémités arrondies, avec éclairage LED intégré en dessous. Dimensions standard : 200 × 30 × 30 cm (L × H × P). Finitions au choix : noyer naturel, noyer clair, chêne clair, chêne foncé, blanc mat ou noir mat. Échantillons de finition disponibles sur demande.",
+   "desc": "Notre pièce signature : meuble TV suspendu aux extrémités arrondies, avec éclairage LED intégré en dessous. Trois longueurs au choix : 180 cm (2 800 dh), 200 cm (3 000 dh) ou 250 cm (3 500 dh), hauteur et profondeur 30 cm. Finitions au choix : noyer naturel, noyer clair, chêne clair, chêne foncé, blanc mat ou noir mat. Échantillons de finition disponibles sur demande.",
    "imgs": [
     "images/meuble-tv-arrondis-client-1.webp",
     "images/meuble-tv-arrondis-client-2.webp",
@@ -364,7 +364,21 @@
     "images/meuble-tv-arrondis-7.webp"
    ],
    "hidden": false,
-   "star": false
+   "star": false,
+   "sizes": [
+    {
+     "label": "180",
+     "price": 2800
+    },
+    {
+     "label": "200",
+     "price": 3000
+    },
+    {
+     "label": "250",
+     "price": 3500
+    }
+   ]
   },
   {
    "id": "table-de-chevet-duo-curve",

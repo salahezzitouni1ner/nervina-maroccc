@@ -477,6 +477,12 @@ body.has-pdbar #waf{transform:translateY(-80px)}
 .pd .pd-dim:hover{background:#E6DCCB}
 .pd .pd-dim+.pd-trust{margin-top:10px}
 .pd>*{min-width:0}
+.sz{margin:16px 0 4px}.sz-l{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);font-weight:500;margin:0 0 8px}
+.sz-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.sz-o button{display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:11px 14px;background:transparent;border:1px solid var(--line);color:var(--fg);font:inherit;cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.sz-o button b{font-weight:500;font-size:.9rem}.sz-o button span{font-size:.8rem;color:var(--muted,#585C60)}
+.sz-o button[aria-pressed=true]{border-color:var(--fg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--fg)}
+.price .from{font-size:.62em;font-weight:400;letter-spacing:.02em;opacity:.75}
 @media(max-width:760px){.pd{grid-template-columns:minmax(0,1fr)}}
 .nv-x{display:none}
 @media(max-width:860px){nav.open .nv-x{display:block;padding:11px 0 11px 18px!important;font-size:.92rem;color:var(--muted);border-bottom:1px solid var(--line)}}
@@ -617,10 +623,10 @@ def patch(m, c, s):
     assert a in m; m = m.replace(a, '<button class="btn" id="ad" style="flex:1;min-width:180px">Commander maintenant</button>')
     a = '<section class="sec"><div class="sechead"><h2>Dans la même collection</h2></div>'
     assert a in m
-    m = m.replace(a, '<div class="pd-bar" id="pdbar"><div class="pd-bar-i"><b>${esc(p.title)}</b>${priceH(p)}</div><button class="btn" id="ad2" type="button">Commander maintenant</button></div>\n  ' + a.replace('<section class="sec">', '<section class="sec pd-rel">'))
+    m = m.replace(a, '<div class="pd-bar" id="pdbar"><div class="pd-bar-i"><b>${esc(p.title)}</b>${priceP(p)}</div><button class="btn" id="ad2" type="button">Commander maintenant</button></div>\n  ' + a.replace('<section class="sec">', '<section class="sec pd-rel">'))
     a = "$('#ad').onclick=()=>{add(id,n);openCart()};"
     assert a in m
-    m = m.replace(a, "const buy=()=>{cart[id]=Math.min(20,(cart[id]||0)+n);saveCart();updCnt();openCart()};$('#ad').onclick=buy;$('#ad2').onclick=buy;document.body.classList.add('has-pdbar');"
+    m = m.replace(a, "let si=SZI(prod(id));const szb=app.querySelectorAll('[data-sz]');szb.forEach(b=>b.onclick=()=>{si=+b.dataset.sz;szb.forEach(x=>x.setAttribute('aria-pressed',x===b));const pr=prod(id).sizes[si].price;app.querySelectorAll('.pd .price,.pd-bar .price').forEach(e=>e.textContent=MAD(pr));const a=$('#acpt');if(a)a.textContent=MAD(Math.round(pr*.3))});const buy=()=>{const k=si==null?id:id+'~'+si;cart[k]=Math.min(20,(cart[k]||0)+n);saveCart();updCnt();openCart()};$('#ad').onclick=buy;$('#ad2').onclick=buy;document.body.classList.add('has-pdbar');"
       "if('IntersectionObserver' in window){PDIO=new IntersectionObserver(es=>{const bar=$('#pdbar');if(bar)bar.classList.toggle('on',!es[0].isIntersecting)});PDIO.observe($('#ad'))}else{$('#pdbar').classList.add('on')}")
     a = "function mgKill(){"
     assert a in m
@@ -629,7 +635,7 @@ def patch(m, c, s):
     assert a in m; m = m.replace(a, a + '\n' + TB, 1)
     a = "function updCnt(){$('#cnt').textContent=Object.entries(cart).filter(([id])=>prod(id)).reduce((a,[,b])=>a+b,0)}"
     assert a in m
-    m = m.replace(a, "function updCnt(){const n=Object.entries(cart).filter(([id])=>prod(id)).reduce((a,[,b])=>a+b,0);$('#cnt').textContent=n;const t=document.querySelector('.tb-cnt');if(t){t.textContent=n;t.dataset.n=n}}")
+    m = m.replace(a, "function updCnt(){const n=Object.entries(cart).filter(([id])=>CP(id)).reduce((a,[,b])=>a+b,0);$('#cnt').textContent=n;const t=document.querySelector('.tb-cnt');if(t){t.textContent=n;t.dataset.n=n}}")
     a = "function setNav(h){document.querySelectorAll('nav a')"
     assert a in m; m = m.replace(a, "function setNav(h){document.querySelectorAll('nav a,.tb a[data-r]')")
     a = "$('#waf').href=WAU("
@@ -650,7 +656,7 @@ def patch(m, c, s):
     sv = lambda k: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[k] + '</svg>'
     m = m.replace(a, '<a class="pd-dim" href="${WAU(\'Bonjour, je souhaite le produit « \'+p.title+\' » dans d’autres dimensions.\')}" target="_blank" rel="noopener">' + sv('ruler') + '<span><b>Besoin d’autres dimensions ?</b> Contactez-nous sur WhatsApp : nous fabriquons ce meuble à vos mesures.</span></a><ul class="pd-trust">'
         '<li>' + sv('truck') + '<div><b>Livraison partout au Maroc</b><span>3 à 7 jours ouvrables · 7 à 21 jours pour le sur mesure</span></div></li>'
-        '<li>' + sv('wallet') + '<div><b>Paiement en deux fois</b><span>Acompte de ${MAD(Math.round(p.price*.3))} à la commande, le reste à la livraison</span></div></li>'
+        '<li>' + sv('wallet') + '<div><b>Paiement en deux fois</b><span>Acompte de <span id="acpt">${MAD(Math.round((SZI(p)==null?p.price:p.sizes[SZI(p)].price)*.3))}</span> à la commande, le reste à la livraison</span></div></li>'
         '<li>' + sv('ruler') + '<div><b>Fait main, sur mesure</b><span>Dimensions et teinte adaptées à votre intérieur</span></div></li></ul>', 1)
     # panier : acompte 30 % et solde 70 % affichés
     a = '<div class="tot"><span>Total</span><span>${MAD(total())}</span></div>'

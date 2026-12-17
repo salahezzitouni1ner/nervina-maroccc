@@ -105,7 +105,9 @@ let canEdit=false,artifact=null,assets=null,dirty=false,saving=false,stMsg='';
 
 function ph(p,cls=''){const im=p.imgs&&p.imgs[0];
   return `<div class="ph ${cls}">${hasOld(p)?`<span class="badge">-${Math.round((1-p.price/p.old)*100)}%</span>`:''}${im?`<img src="${IMGSM(im)}" alt="${esc(p.title)}" loading="lazy" decoding="async">`:ico(p.col)}</div>`}
-const priceH=p=>`<span class="price">${MAD(p.price)}${hasOld(p)?`<s>${MAD(p.old)}</s>`:''}</span>`;
+const priceH=p=>p.sizes&&p.sizes.length>1?`<span class="price"><small class="from">À partir de</small> ${MAD(Math.min(...p.sizes.map(z=>z.price)))}</span>`:`<span class="price">${MAD(p.price)}${hasOld(p)?`<s>${MAD(p.old)}</s>`:''}</span>`;
+const priceP=p=>{const i=SZI(p);return i==null?priceH(p):`<span class="price">${MAD(p.sizes[i].price)}</span>`};
+const sizesH=p=>{const d=SZI(p);return d==null?'':`<div class="sz" role="group" aria-label="Dimensions"><p class="sz-l">Dimensions</p><div class="sz-o">${p.sizes.map((z,i)=>`<button type="button" data-sz="${i}" aria-pressed="${i===d}"><b>${esc(z.label)}</b><span>${MAD(z.price)}</span></button>`).join('')}</div></div>`};
 function card(p){const i2=p.imgs&&p.imgs[1];return `<article class="pc"><a class="im" href="#p-${esc(p.id)}" aria-label="${esc(p.title)}">${ph(p)}${i2?`<img class="alt" src="${IMGSM(i2)}" alt="" loading="lazy" decoding="async">`:''}<span class="tag">Sur mesure</span></a><p class="pc-c">${esc(colName(p.col))}</p><h3><a href="#p-${esc(p.id)}">${esc(p.title)}</a></h3>${priceH(p)}<button class="btn ghost add" data-add="${esc(p.id)}">Ajouter au panier</button></article>`}
 function toast(m){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),1900)}
 function paras(body){return String(body||'').split(/\n\s*\n/).filter(x=>x.trim()).map(b=>{const l=b.split('\n');return l.length>1&&/\?\s*$/.test(l[0])?`<p class="q">${esc(l[0])}</p><p>${esc(l.slice(1).join(' '))}</p>`:`<p>${esc(b)}</p>`}).join('')}
@@ -244,13 +246,13 @@ produit(id){
   return `<div class="crumb"><a href="#accueil">Accueil</a> / <a href="#catalogue">Catalogue</a> / ${esc(colName(p.col))}</div>
   <section class="pd"><div><div class="ph" id="main">${hasOld(p)?`<span class="badge">-${Math.round((1-p.price/p.old)*100)}%</span>`:''}${ims[0]?`<img id="mi" src="${IMGURL(ims[0])}" alt="${esc(p.title)}">`:ico(p.col)}</div>
     ${ims.length>1?`<div class="gal">${ims.map((m,i)=>`<button data-gi="${i}" aria-label="Photo ${i+1}" aria-current="${i===0}"><img src="${IMGSM(m)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`:''}</div>
-  <div><p class="eyebrow">${esc(colName(p.col))}</p><h1>${esc(p.title)}</h1>${priceH(p)}
+  <div><p class="eyebrow">${esc(colName(p.col))}</p><h1>${esc(p.title)}</h1>${priceP(p)}${sizesH(p)}
   <p class="d">${esc(p.desc||S.settings.productDesc)}</p>${perks()}
   <div class="buy"><div class="qty"><button id="m" aria-label="Moins">−</button><span id="n">1</span><button id="pl" aria-label="Plus">+</button></div><button class="btn" id="ad" style="flex:1;min-width:180px">Commander maintenant</button></div>
   <a class="btn ghost wide" href="${WAU('Bonjour, je suis intéressé par : '+p.title)}" target="_blank" rel="noopener">Poser une question sur WhatsApp</a>
   <button class="btn ghost wide share-b" id="share" type="button" data-id="${esc(p.id)}" data-t="${esc(p.title)}" data-pr="${esc(MAD(p.price))}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>Partager cette pièce</button>
   <p class="note" style="margin-top:14px">${esc(S.settings.productNote)}</p></div></section>
-  <div class="pd-bar" id="pdbar"><div class="pd-bar-i"><b>${esc(p.title)}</b>${priceH(p)}</div><button class="btn" id="ad2" type="button">Commander maintenant</button></div>
+  <div class="pd-bar" id="pdbar"><div class="pd-bar-i"><b>${esc(p.title)}</b>${priceP(p)}</div><button class="btn" id="ad2" type="button">Commander maintenant</button></div>
   <section class="sec pd-rel"><div class="sechead"><h2>Dans la même collection</h2></div><div class="grid">${vis().filter(x=>x.col===p.col&&x.id!==p.id).slice(0,4).map(card).join('')}</div></section>`},
 contact(){const st=S.settings,ig=String(st.instagram||'').replace(/^@/,'');
   return `<section class="info"><p class="eyebrow">Contact</p><h1>Parlons de votre projet.</h1><p>Le plus rapide : un message WhatsApp avec une photo et vos dimensions.</p>
@@ -284,7 +286,7 @@ function bind(h){
   if(h.startsWith('p-')){
     let n=1;const id=h.slice(2);
     $('#m').onclick=()=>{n=Math.max(1,n-1);$('#n').textContent=n};$('#pl').onclick=()=>{n=Math.min(20,n+1);$('#n').textContent=n};
-    const sb=$('#share');if(sb)sb.onclick=async()=>{const u='https://nervina.ma/p/'+sb.dataset.id+'/',t=sb.dataset.t+' · '+sb.dataset.pr+' · Nervina Maroc';try{if(navigator.share){await navigator.share({title:sb.dataset.t,text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}window.open('https://wa.me/?text='+encodeURIComponent(t+'\n'+u),'_blank','noopener')};const buy=()=>{cart[id]=Math.min(20,(cart[id]||0)+n);saveCart();updCnt();openCart()};$('#ad').onclick=buy;$('#ad2').onclick=buy;document.body.classList.add('has-pdbar');if('IntersectionObserver' in window){PDIO=new IntersectionObserver(es=>{const bar=$('#pdbar');if(bar)bar.classList.toggle('on',!es[0].isIntersecting)});PDIO.observe($('#ad'))}else{$('#pdbar').classList.add('on')}
+    const sb=$('#share');if(sb)sb.onclick=async()=>{const u='https://nervina.ma/p/'+sb.dataset.id+'/',t=sb.dataset.t+' · '+sb.dataset.pr+' · Nervina Maroc';try{if(navigator.share){await navigator.share({title:sb.dataset.t,text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}window.open('https://wa.me/?text='+encodeURIComponent(t+'\n'+u),'_blank','noopener')};let si=SZI(prod(id));const szb=app.querySelectorAll('[data-sz]');szb.forEach(b=>b.onclick=()=>{si=+b.dataset.sz;szb.forEach(x=>x.setAttribute('aria-pressed',x===b));const pr=prod(id).sizes[si].price;app.querySelectorAll('.pd .price,.pd-bar .price').forEach(e=>e.textContent=MAD(pr));const a=$('#acpt');if(a)a.textContent=MAD(Math.round(pr*.3))});const buy=()=>{const k=si==null?id:id+'~'+si;cart[k]=Math.min(20,(cart[k]||0)+n);saveCart();updCnt();openCart()};$('#ad').onclick=buy;$('#ad2').onclick=buy;document.body.classList.add('has-pdbar');if('IntersectionObserver' in window){PDIO=new IntersectionObserver(es=>{const bar=$('#pdbar');if(bar)bar.classList.toggle('on',!es[0].isIntersecting)});PDIO.observe($('#ad'))}else{$('#pdbar').classList.add('on')}
     app.querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>{const p=prod(id);$('#mi').src=IMGURL(p.imgs[+b.dataset.gi]);app.querySelectorAll('[data-gi]').forEach(x=>x.setAttribute('aria-current',x===b))});
   }
   if(h==='contact'){
@@ -296,13 +298,18 @@ function bind(h){
 function rerender(){const k=scrollY;app.innerHTML=VIEWS.catalogue();bind('catalogue');toY(k)}
 
 /* ---------- panier ---------- */
-function add(id,n){cart[id]=Math.min(20,(cart[id]||0)+n);saveCart();updCnt();toast('Ajouté au panier')}
-function updCnt(){const n=Object.entries(cart).filter(([id])=>prod(id)).reduce((a,[,b])=>a+b,0);$('#cnt').textContent=n;const t=document.querySelector('.tb-cnt');if(t){t.textContent=n;t.dataset.n=n}}
-const total=()=>Object.entries(cart).reduce((s,[id,n])=>s+(prod(id)?.price||0)*n,0);
+const SZI=p=>{if(!p||!p.sizes||!p.sizes.length)return null;const i=p.sizes.findIndex(z=>z.price===p.price);return i<0?0:i};
+const CP=k=>prod(String(k).split('~')[0]);
+const CV=k=>{const[a,i]=String(k).split('~');const p=prod(a);return p&&i!=null&&p.sizes?p.sizes[+i]||null:null};
+const CPR=k=>{const v=CV(k);return v?v.price:(CP(k)?.price||0)};
+const CT=k=>{const v=CV(k);return CP(k).title+(v?' – '+v.label:'')};
+function add(id,n){{const p=prod(id);if(p&&!String(id).includes('~')&&SZI(p)!=null)id=id+'~'+SZI(p)}cart[id]=Math.min(20,(cart[id]||0)+n);saveCart();updCnt();toast('Ajouté au panier')}
+function updCnt(){const n=Object.entries(cart).filter(([id])=>CP(id)).reduce((a,[,b])=>a+b,0);$('#cnt').textContent=n;const t=document.querySelector('.tb-cnt');if(t){t.textContent=n;t.dataset.n=n}}
+const total=()=>Object.entries(cart).reduce((s,[id,n])=>s+(CP(id)?CPR(id):0)*n,0);
 function openCart(){
-  const items=Object.entries(cart).filter(([id])=>prod(id));
+  const items=Object.entries(cart).filter(([id])=>CP(id));
   layer.innerHTML=`<div class="veil" id="vl"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="Panier"><div class="dh"><h2>Votre panier</h2><button class="ib" id="cx">Fermer</button></div>
-  <div class="db">${items.length?items.map(([id,n])=>{const p=prod(id);return `<div class="li">${ph(p)}<div><b>${esc(p.title)}</b><span class="price" style="font-size:.88rem">${MAD(p.price)}</span><div class="qty"><button data-q="${esc(id)}" data-d="-1" aria-label="Moins">−</button><span>${n}</span><button data-q="${esc(id)}" data-d="1" aria-label="Plus">+</button></div></div><button class="rm" data-r="${esc(id)}">Retirer</button></div>`}).join(''):'<p class="empty">Votre panier est vide.</p>'}</div>
+  <div class="db">${items.length?items.map(([id,n])=>{const p=CP(id);return `<div class="li">${ph(p)}<div><b>${esc(CT(id))}</b><span class="price" style="font-size:.88rem">${MAD(CPR(id))}</span><div class="qty"><button data-q="${esc(id)}" data-d="-1" aria-label="Moins">−</button><span>${n}</span><button data-q="${esc(id)}" data-d="1" aria-label="Plus">+</button></div></div><button class="rm" data-r="${esc(id)}">Retirer</button></div>`}).join(''):'<p class="empty">Votre panier est vide.</p>'}</div>
   ${items.length?`<div class="df"><div class="tot"><span>Total</span><span>${MAD(total())}</span></div><span class="note">Livraison confirmée par WhatsApp avant toute validation.</span>
   <input id="on" placeholder="Votre nom" autocomplete="name" aria-label="Nom"><div class="row2"><input id="ot" placeholder="Téléphone" inputmode="tel" autocomplete="tel" aria-label="Téléphone"><input id="ov" placeholder="Ville" autocomplete="address-level2" aria-label="Ville"></div><input id="oa" placeholder="Adresse de livraison" autocomplete="street-address" aria-label="Adresse">
   <a class="btn wide" id="ow" href="#" target="_blank" rel="noopener">Commander sur WhatsApp</a></div>`:`<div class="df"><a class="btn wide" href="#catalogue" id="cc">Voir le catalogue</a></div>`}</aside>`;
@@ -310,7 +317,7 @@ function openCart(){
   $('#vl').onclick=close;$('#cx').onclick=close;$('#cx').focus();if($('#cc'))$('#cc').onclick=close;
   layer.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const id=b.dataset.q;cart[id]=(cart[id]||0)+ +b.dataset.d;if(cart[id]<=0)delete cart[id];if(cart[id]>20)cart[id]=20;saveCart();updCnt();openCart()});
   layer.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{delete cart[b.dataset.r];saveCart();updCnt();openCart()});
-  if($('#ow')){const u=()=>{const l=items.map(([id,n])=>`• ${n} × ${prod(id).title} (${MAD(prod(id).price)})`).join('\n');
+  if($('#ow')){const u=()=>{const l=items.map(([id,n])=>`• ${n} × ${CT(id)} (${MAD(CPR(id))})`).join('\n');
     const t=`Bonjour Nervina, je souhaite commander :\n${l}\nTotal : ${MAD(total())}\n\nNom : ${$('#on').value.trim()}\nTéléphone : ${$('#ot').value.trim()}\nVille : ${$('#ov').value.trim()}\nAdresse : ${$('#oa').value.trim()}`;
     $('#ow').href=WAU(t)};['on','ot','ov','oa'].forEach(i=>$('#'+i).oninput=u);u()}
 }
