@@ -71,6 +71,21 @@
    ]
   },
   {
+   "id": "trio-tables-basses-galets",
+   "title": "Trio Galets Noyer & Marbre",
+   "price": 4900,
+   "old": 0,
+   "col": "tables",
+   "star": true,
+   "hidden": false,
+   "desc": "Set de 3 tables basses aux formes organiques, comme des galets : deux plateaux en noyer au fil marqué et un plateau en marbre vert veiné, sur bases en retrait qui donnent un effet flottant. À assembler au centre du salon ou à disperser. Dimensions et finitions adaptables sur mesure.",
+   "imgs": [
+    "images/card/trio-tables-basses-galets.webp",
+    "images/trio-tables-basses-galets-1.webp",
+    "images/trio-tables-basses-galets-2.webp"
+   ]
+  },
+  {
    "id": "table-basse-amazonica",
    "title": "Table basse Amazonica",
    "price": 4500,
