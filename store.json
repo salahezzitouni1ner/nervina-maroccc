@@ -173,10 +173,9 @@
    "col": "tv",
    "desc": "Meuble TV suspendu avec plateau en chêne et portes laquées blanc mat, livré avec kit de fixation murale. Personnalisable.",
    "imgs": [
-    "images/card/meuble-tv-suspendu-design.webp",
-    "images/meuble-tv-suspendu-design-1.webp",
-    "images/meuble-tv-suspendu-design-2.webp",
-    "images/meuble-tv-suspendu-design-3.webp"
+    "images/meuble-tv-suspendu-design-ambiance.webp",
+    "images/meuble-tv-suspendu-design-face.webp",
+    "images/meuble-tv-suspendu-design-detail.webp"
    ],
    "hidden": false,
    "star": true
