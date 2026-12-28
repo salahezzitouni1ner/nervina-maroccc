@@ -929,7 +929,7 @@ const total=()=>Object.entries(cart).reduce((s,[id,n])=>s+(CP(id)?CPR(id):0)*n,0
 /* ---------- commandes ----------
    SHEET_URL : adresse du script Google Sheet (tools/commandes/commandes-nervina.gs), vide tant qu'il n'est pas installé.
    Web3Forms sert d'envoi principal en attendant, puis de secours si le script ne répond pas. */
-const SHEET_URL='';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbysx6KaUqIyaMgpS2NEDGcH-Leh8DYf60wB5FL_taELUM29Gi8DXo_dQtp6-j1mV8YO2A/exec';
 const ORDER_URL='https://api.web3forms.com/submit';
 const ORDER_KEY='90bf39e5-352f-40ee-9511-8b1587f67681';
 const PEND={get(){try{return JSON.parse(localStorage.getItem('nv_pending')||'[]')}catch(_){return[]}},set(q){try{q.length?localStorage.setItem('nv_pending',JSON.stringify(q.slice(-5))):localStorage.removeItem('nv_pending')}catch(_){}},

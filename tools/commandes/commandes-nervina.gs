@@ -11,6 +11,7 @@
 const EMAIL = '';
 
 const ONGLET = 'Commandes';
+const FUSEAU = 'Africa/Casablanca';
 const STATUTS = ['Nouvelle', 'Acompte reçu', 'En fabrication', 'Prête', 'Livrée', 'Annulée'];
 const COLONNES = ['Référence', 'Date', 'Statut', 'Client', 'Téléphone', 'Ville', 'Adresse', 'Produits',
   'Total', 'Acompte demandé', 'Acompte reçu', 'Reste à encaisser', 'E-mail client', 'Remarque', 'E-mail envoyé'];
@@ -85,7 +86,9 @@ function enregistrer(o) {
   let f, ligne;
   try {
     const id = PropertiesService.getScriptProperties().getProperty('CLASSEUR');
-    f = (id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet()).getSheetByName(ONGLET);
+    const classeur = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+    if (classeur.getSpreadsheetTimeZone() !== FUSEAU) classeur.setSpreadsheetTimeZone(FUSEAU);
+    f = classeur.getSheetByName(ONGLET);
     if (!f) throw new Error('Lance d’abord la fonction installer');
     const fin = f.getLastRow();
     // une commande renvoyée après une coupure n'est jamais notée deux fois
