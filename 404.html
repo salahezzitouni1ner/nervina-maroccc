@@ -929,12 +929,17 @@ function openCart(){
      if(!nom||!ville||!adr||tel.replace(/\D/g,'').length<9){e.textContent='Merci d’indiquer votre nom, un numéro de téléphone valide, votre ville et votre adresse.';return}
      e.textContent='';const b=$('#os');b.disabled=true;b.textContent='Envoi en cours…';
      const lignes=items.map(([id,n])=>`${n} × ${CT(id)} – ${MAD(CPR(id)*n)}`).join('\n'),tt=total(),ref='N'+Date.now().toString(36).toUpperCase().slice(-6);
-     try{const r=await fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:`Nouvelle commande ${ref} – ${nom} – ${MAD(tt)}`,_template:'table',_captcha:'false','Référence':ref,'Client':nom,'Téléphone':tel,'Ville':ville,'Adresse':adr,'Remarque':v('om')||'—','Articles':lignes,'Total':MAD(tt),'Acompte 30 %':MAD(Math.round(tt*.3)),'Reste à la livraison':MAD(tt-Math.round(tt*.3)),'WhatsApp client':'https://wa.me/'+tel.replace(/\D/g,'').replace(/^0/,'212')})});
-      const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;
+     const data={_subject:`Nouvelle commande ${ref} – ${nom} – ${MAD(tt)}`,_template:'table',_captcha:'false','Référence':ref,'Client':nom,'Téléphone':tel,'Ville':ville,'Adresse':adr,'Remarque':v('om')||'—','Articles':lignes,'Total':MAD(tt),'Acompte 30 %':MAD(Math.round(tt*.3)),'Reste à la livraison':MAD(tt-Math.round(tt*.3)),'WhatsApp client':'https://wa.me/'+tel.replace(/\D/g,'').replace(/^0/,'212')};
+     let ok=false,act=false;
+     try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),5000);
+      const r=await fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ac.signal});clearTimeout(tm);
+      const j=await r.json().catch(()=>({}));act=/activ/i.test(j.message||'');ok=r.ok&&String(j.success)!=='false'}catch(_){}
+     if(!ok&&!act){try{const fd=new FormData();for(const k in data)fd.append(k,data[k]);ok=navigator.sendBeacon(ORDER_URL.replace('/ajax/','/'),fd)}catch(_){}}
+     try{if(act)throw 'act';if(!ok)throw 0;
       for(const k in cart)delete cart[k];saveCart();updCnt();
       layer.querySelector('.db').innerHTML=`<div class="okbox" role="status"><b>Merci ${esc(nom.split(' ')[0])}, votre commande est envoyée.</b><p>Référence ${ref}. Nous vous appelons au ${esc(tel)} sous 24 h pour confirmer les détails et l’acompte de ${MAD(Math.round(tt*.3))}.</p><a class="btn ghost wide owa" href="${WAU(`Bonjour Nervina, je viens de passer la commande ${ref} sur le site.`)}" target="_blank" rel="noopener">${WA_ICON}Nous écrire sur WhatsApp</a></div>`;
       layer.querySelector('.df').remove();
-     }catch(err){b.disabled=false;b.textContent='Valider la commande';e.textContent='L’envoi n’a pas abouti. Réessayez, ou commandez sur WhatsApp avec le bouton ci-dessous.'}}}
+     }catch(err){b.disabled=false;b.textContent='Valider la commande';e.textContent=err==='act'?'Le formulaire de commande n’est pas encore activé. Commandez sur WhatsApp avec le bouton ci-dessous, nous traitons votre demande tout de suite.':'L’envoi n’a pas abouti. Réessayez, ou commandez sur WhatsApp avec le bouton ci-dessous.'}}}
 }
 
 /* ---------- administration ---------- */
