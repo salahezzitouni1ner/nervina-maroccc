@@ -109,13 +109,21 @@ def dh(n):
     return format(int(n), ',').replace(',', ' ') + ' dh'
 
 
+def lo(p):
+    return min(z['price'] for z in p['sizes']) if len(p.get('sizes') or []) > 1 else p['price']
+
+
+def pl(p):
+    return ('à partir de ' if len(p.get('sizes') or []) > 1 else '') + dh(lo(p))
+
+
 def crumbs(items):
     return {'@context': 'https://schema.org', '@type': 'BreadcrumbList',
             'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}
 
 
 def plinks(ps):
-    return '<ul>' + ''.join(f'<li><a href="/p/{p["id"]}/">{esc(p["title"])}</a> · {dh(p["price"])}</li>' for p in ps) + '</ul>'
+    return '<ul>' + ''.join(f'<li><a href="/p/{p["id"]}/">{esc(p["title"])}</a> · {pl(p)}</li>' for p in ps) + '</ul>'
 
 
 def prerender(page, inner):
@@ -180,10 +188,10 @@ def run(repo, g, s, assets=True):
     for p in vis:
         img = og_product(repo, p)
         col = colname.get(p['col'], '')
-        pt = f"{p['title']} sur mesure – {dh(p['price'])} | Nervina Maroc"
-        if len(pt) > 62: pt = f"{p['title']} – {dh(p['price'])} | Nervina Maroc"
-        if len(pt) > 62: pt = f"{p['title']} – {dh(p['price'])} | Nervina"
-        tail = f" {dh(p['price'])}, fait main au Maroc, livré partout au Maroc."
+        pt = f"{p['title']} sur mesure – {pl(p)} | Nervina Maroc"
+        if len(pt) > 62: pt = f"{p['title']} – {pl(p)} | Nervina Maroc"
+        if len(pt) > 62: pt = f"{p['title']} – {pl(p)} | Nervina"
+        tail = f" {pl(p)[0].upper() + pl(p)[1:]}, fait main au Maroc, livré partout au Maroc."
         pbase = re.sub(r'\s+', ' ', p.get('desc') or st.get('productDesc', '')).strip()
         room = 158 - len(tail)
         if len(pbase) > room: pbase = pbase[:room].rsplit(' ', 1)[0].rstrip(' ,;:–-') + '…'
@@ -196,10 +204,13 @@ def run(repo, g, s, assets=True):
             'offers': {'@type': 'Offer', 'url': url, 'priceCurrency': 'MAD', 'price': p['price'], 'availability': 'https://schema.org/InStock',
                        'itemCondition': 'https://schema.org/NewCondition', 'seller': {'@type': 'Organization', 'name': 'Nervina Maroc'}},
         }
+        if len(p.get('sizes') or []) > 1:
+            o = prod['offers']; o.pop('price')
+            o.update({'@type': 'AggregateOffer', 'lowPrice': lo(p), 'highPrice': max(z['price'] for z in p['sizes']), 'offerCount': len(p['sizes'])})
         bc = crumbs([('Accueil', SITE + '/'), (col, f"{SITE}/c/{p['col']}/"), (p['title'], url)])
         rel = [q for q in vis if q['col'] == p['col'] and q['id'] != p['id']][:8]
         pre = (f'<nav><a href="/">Accueil</a> / <a href="/c/{p["col"]}/">{esc(col)}</a></nav><h1>{esc(p["title"])}</h1>'
-               f'<p>{dh(p["price"])}</p><p>{esc(p.get("desc") or st.get("productDesc", ""))}</p>'
+               f'<p>{pl(p)}</p><p>{esc(p.get("desc") or st.get("productDesc", ""))}</p>'
                f'<p>Fabriqué à la main au Maroc, dimensions et teinte sur mesure. Livraison partout au Maroc. Paiement en deux fois : 30 % à la commande, 70 % à la livraison.</p>'
                + (f'<h2>Dans la même collection</h2>{plinks(rel)}' if rel else ''))
         write(f"{repo}/p/{p['id']}/index.html", f'<base href="/">\n<script>window.NV_START="p-{p["id"]}"</script>\n',

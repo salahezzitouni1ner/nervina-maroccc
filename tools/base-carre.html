@@ -436,7 +436,6 @@ body.has-pdbar #waf{transform:translateY(-80px)}
   .pd-bar{bottom:calc(58px + env(safe-area-inset-bottom,0px));padding:10px 16px;gap:12px;transform:none}
   .pd-bar-i{flex:0 1 auto;max-width:44%}
   .pd-bar .btn{flex:1 1 auto;padding-inline:14px}
-  #ad{display:none}
   .buy{margin-bottom:10px}
   body.has-pdbar{padding-bottom:calc(58px + 72px + env(safe-area-inset-bottom,0px))}
 }
@@ -871,7 +870,7 @@ ${sig&&!sig.hidden?`<section class="promo bleed rv-wrap"><div class="promo-in">
   <div class="promo-txt rv"><p class="eyebrow">Meubles TV · Notre signature</p><h2>${esc(sig.title)}</h2>
     <p class="promo-d">Notre pièce signature : un meuble TV suspendu en noyer aux extrémités arrondies, avec un éclairage LED intégré qui réchauffe tout le salon. Fabriqué sur mesure, à vos dimensions.</p>
     <ul class="promo-l"><li>Finition noyer</li><li>Éclairage LED intégré</li><li>Fixation murale invisible</li><li>Dimensions et couleurs sur mesure</li></ul>
-    <p class="promo-p">${MAD(sig.price)}</p>
+    <p class="promo-p">${sig.sizes&&sig.sizes.length>1?'<small style="font-size:.55em;color:var(--muted,#6b6b6b)">À partir de</small> '+MAD(Math.min(...sig.sizes.map(z=>z.price))):MAD(sig.price)}</p>
     <div class="promo-cta"><a class="btn" href="#p-${esc(sig.id)}">Découvrir</a><a class="btn ghost" href="${WAU('Bonjour Nervina, je suis intéressé(e) par le '+sig.title+'.')}" target="_blank" rel="noopener">Commander sur WhatsApp</a></div>
   </div></div></section>`:''}
 ${rail('r-tables','Collection Tables','Tables basses et à manger',byCol('tables'),'#c-tables')}
@@ -905,7 +904,7 @@ produit(id){
   <p class="d">${esc(p.desc||S.settings.productDesc)}</p>${perks()}
   <div class="buy"><div class="qty"><button id="m" aria-label="Moins">−</button><span id="n">1</span><button id="pl" aria-label="Plus">+</button></div><button class="btn" id="ad" style="flex:1;min-width:180px">Commander maintenant</button></div>
   <a class="btn ghost wide" href="${WAU('Bonjour, je suis intéressé par : '+p.title)}" target="_blank" rel="noopener">Poser une question sur WhatsApp</a>
-  <button class="btn ghost wide share-b" id="share" type="button" data-id="${esc(p.id)}" data-t="${esc(p.title)}" data-pr="${esc(MAD(p.price))}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>Partager cette pièce</button>
+  <button class="btn ghost wide share-b" id="share" type="button" data-id="${esc(p.id)}" data-t="${esc(p.title)}" data-pr="${esc(p.sizes&&p.sizes.length>1?'à partir de '+MAD(Math.min(...p.sizes.map(z=>z.price))):MAD(p.price))}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>Partager cette pièce</button>
   <a class="pd-dim" href="${WAU('Bonjour, je souhaite le produit « '+p.title+' » dans d’autres dimensions.')}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16.5L16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l2 2M10 9.5l2 2M13 6.5l2 2"/></svg><span><b>Besoin d’autres dimensions ?</b> Contactez-nous sur WhatsApp : nous fabriquons ce meuble à vos mesures.</span></a><ul class="pd-trust"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4.5L22 12.5V16h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><div><b>Livraison partout au Maroc</b><span>3 à 7 jours ouvrables · 7 à 21 jours pour le sur mesure</span></div></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 10h18M15.5 14.5h2.5"/></svg><div><b>Paiement en deux fois</b><span>Acompte de <span id="acpt">${MAD(Math.round((SZI(p)==null?p.price:p.sizes[SZI(p)].price)*.3))}</span> à la commande, le reste à la livraison</span></div></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16.5L16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l2 2M10 9.5l2 2M13 6.5l2 2"/></svg><div><b>Fait main, sur mesure</b><span>Dimensions et teinte adaptées à votre intérieur</span></div></li></ul></div></section>
   <div class="pd-bar" id="pdbar"><div class="pd-bar-i"><b>${esc(p.title)}</b>${priceP(p)}</div><button class="btn" id="ad2" type="button">Commander maintenant</button></div>
   <section class="sec pd-rel"><div class="sechead"><h2>Dans la même collection</h2></div><div class="grid">${vis().filter(x=>x.col===p.col&&x.id!==p.id).slice(0,4).map(card).join('')}</div></section>`},
