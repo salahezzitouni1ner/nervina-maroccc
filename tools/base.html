@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Nervina Maroc : tables, meubles TV, consoles et tables de chevet sur mesure. Livraison partout au Maroc, commande par WhatsApp.">
+<meta name="description" content="Nervina Maroc : tables, meubles TV, consoles et tables de chevet sur mesure. Livraison partout au Maroc, commande en ligne ou par WhatsApp.">
 <title>Nervina Boutique</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
@@ -61,6 +61,11 @@ nav a:hover,nav a[aria-current]{color:var(--fg);border-color:var(--accent)}
 .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--fg)}
 .btn.wide{width:100%}
+.owa{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;border-color:#25D366!important}
+.oerr{color:#a1431f;font-size:.85rem;margin:6px 0 0}.oerr:empty{display:none}
+#ofm input{margin-top:8px}
+#os:disabled{opacity:.6}
+.okbox{padding:8px 0}.okbox b{display:block;font-weight:500;font-size:1.05rem;margin-bottom:6px}.okbox p{margin:0 0 10px;font-size:.92rem;color:var(--muted,#585C60)}
 .eyebrow{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-ink);font-weight:500;margin:0 0 16px}
 h1,h2,h3{font-weight:300;letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance}
 h1{font-size:clamp(2.1rem,5vw,3.9rem)}h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
@@ -801,7 +806,7 @@ ${rail('r-tables','Collection Tables','Tables basses et à manger',byCol('tables
   <div class="big-cta"><a class="btn big-b1" href="${wa}" target="_blank" rel="noopener">${ic('chat')} Devis gratuit sur WhatsApp</a></div></div></section>
 ${rail('r-ch','Collection Chambres','Pour la chambre',byCol('chambres'),'#c-chambres')}
 <section class="sec2 steps-s"><div class="sh rv"><div><p class="eyebrow">Comment commander</p><h2>Simple, depuis chez vous</h2></div></div>
-  <ol class="steps">${[['chat','Choisissez','Ajoutez vos pièces au panier ou envoyez-nous votre projet.'],['ruler','Validez sur WhatsApp','Nous confirmons dimensions, teinte, délai et frais de livraison.'],['hand','Fabrication','Après un acompte de 30 %, votre meuble est fabriqué dans notre atelier.'],['box','Livraison','Livraison chez vous partout au Maroc. Vous réglez le solde de 70 %.']].map((s,i)=>`<li class="rv"><span class="st-n">${String(i+1).padStart(2,'0')}</span>${ic(s[0])}<b>${s[1]}</b><p>${s[2]}</p></li>`).join('')}</ol></section>
+  <ol class="steps">${[['chat','Choisissez','Ajoutez vos pièces au panier ou envoyez-nous votre projet.'],['ruler','Validez en ligne','Laissez vos coordonnées : nous vous appelons pour confirmer dimensions, teinte, délai et livraison.'],['hand','Fabrication','Après un acompte de 30 %, votre meuble est fabriqué dans notre atelier.'],['box','Livraison','Livraison chez vous partout au Maroc. Vous réglez le solde de 70 %.']].map((s,i)=>`<li class="rv"><span class="st-n">${String(i+1).padStart(2,'0')}</span>${ic(s[0])}<b>${s[1]}</b><p>${s[2]}</p></li>`).join('')}</ol></section>
 <section class="sec2 livr-s" aria-label="Nos livraisons"><div class="sh rv"><div><p class="eyebrow">Nos livraisons</p><h2>Livrés et posés chez nos clients</h2><p class="avis-sub">Nos réalisations, photographiées chez nos clients. Touchez une photo pour l’agrandir.</p></div><div class="sh-r"><a class="lnk" href="https://www.instagram.com/${encodeURIComponent(ig||'nervina_maroc')}/" target="_blank" rel="noopener">Plus sur Instagram</a><div class="rail-nav"><button class="rn" data-rail="r-livr" data-d="-1" aria-label="Précédent">${ic('arrowl')}</button><button class="rn" data-rail="r-livr" data-d="1" aria-label="Suivant">${ic('arrowr')}</button></div></div></div>
 <div class="livr-w"><div class="livr" id="r-livr">${H.livr.map((l,i)=>`<figure class="lv"><button type="button" class="lv-b" data-lb="${i}" aria-label="Agrandir : ${esc(l[2])}"><img src="${l[0]}" alt="${esc(l[2])}" loading="lazy" decoding="async" width="${l[3]}" height="${l[4]}" style="aspect-ratio:${l[3]}/${l[4]}"><span class="lv-z" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span></button><figcaption>${esc(l[2])}</figcaption></figure>`).join('')}</div></div></section>
 <section class="sec2 avis-s" aria-label="Avis clients"><div class="sh rv"><div><p class="eyebrow">Avis clients</p><h2>Ils nous ont fait confiance</h2><p class="avis-sub">Messages reçus de nos clients sur WhatsApp et Instagram.</p></div><a class="lnk" href="${H.avisUrl}" target="_blank" rel="noopener">Voir tous les avis</a></div>
@@ -881,20 +886,33 @@ const CT=k=>{const v=CV(k);return CP(k).title+(v?' – '+v.label:'')};
 function add(id,n){{const p=prod(id);if(p&&!String(id).includes('~')&&SZI(p)!=null)id=id+'~'+SZI(p)}cart[id]=Math.min(20,(cart[id]||0)+n);saveCart();updCnt();toast('Ajouté au panier')}
 function updCnt(){const n=Object.entries(cart).filter(([id])=>CP(id)).reduce((a,[,b])=>a+b,0);$('#cnt').textContent=n;const t=document.querySelector('.tb-cnt');if(t){t.textContent=n;t.dataset.n=n}}
 const total=()=>Object.entries(cart).reduce((s,[id,n])=>s+(CP(id)?CPR(id):0)*n,0);
+const ORDER_URL='https://formsubmit.co/ajax/salahbooking1@gmail.com';
+const WA_ICON='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:none"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
 function openCart(){
   const items=Object.entries(cart).filter(([id])=>CP(id));
   layer.innerHTML=`<div class="veil" id="vl"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="Panier"><div class="dh"><h2>Votre panier</h2><button class="ib" id="cx">Fermer</button></div>
   <div class="db">${items.length?items.map(([id,n])=>{const p=CP(id);return `<div class="li">${ph(p)}<div><b>${esc(CT(id))}</b><span class="price" style="font-size:.88rem">${MAD(CPR(id))}</span><div class="qty"><button data-q="${esc(id)}" data-d="-1" aria-label="Moins">−</button><span>${n}</span><button data-q="${esc(id)}" data-d="1" aria-label="Plus">+</button></div></div><button class="rm" data-r="${esc(id)}">Retirer</button></div>`}).join(''):'<p class="empty">Votre panier est vide.</p>'}</div>
-  ${items.length?`<div class="df"><div class="tot"><span>Total</span><span>${MAD(total())}</span></div><div class="tot2"><span>Acompte à la commande (30 %)</span><span>${MAD(Math.round(total()*.3))}</span></div><div class="tot2"><span>À régler à la livraison (70 %)</span><span>${MAD(total()-Math.round(total()*.3))}</span></div><span class="note">Livraison confirmée par WhatsApp avant toute validation.</span>
-  <input id="on" placeholder="Votre nom" autocomplete="name" aria-label="Nom"><div class="row2"><input id="ot" placeholder="Téléphone" inputmode="tel" autocomplete="tel" aria-label="Téléphone"><input id="ov" placeholder="Ville" autocomplete="address-level2" aria-label="Ville"></div><input id="oa" placeholder="Adresse de livraison" autocomplete="street-address" aria-label="Adresse">
-  <a class="btn wide" id="ow" href="#" target="_blank" rel="noopener">Commander sur WhatsApp</a></div>`:`<div class="df"><a class="btn wide" href="#catalogue" id="cc">Voir le catalogue</a></div>`}</aside>`;
+  ${items.length?`<div class="df"><div class="tot"><span>Total</span><span>${MAD(total())}</span></div><div class="tot2"><span>Acompte à la commande (30 %)</span><span>${MAD(Math.round(total()*.3))}</span></div><div class="tot2"><span>À régler à la livraison (70 %)</span><span>${MAD(total()-Math.round(total()*.3))}</span></div><div id="ofm"><span class="note">Remplissez vos coordonnées : nous vous appelons sous 24 h pour confirmer la commande et l’acompte.</span>
+  <input id="on" placeholder="Nom et prénom *" autocomplete="name" aria-label="Nom et prénom"><div class="row2"><input id="ot" type="tel" placeholder="Téléphone *" inputmode="tel" autocomplete="tel" aria-label="Téléphone"><input id="ov" placeholder="Ville *" autocomplete="address-level2" aria-label="Ville"></div><input id="oa" placeholder="Adresse de livraison *" autocomplete="street-address" aria-label="Adresse de livraison"><input id="om" placeholder="Remarque (dimensions, finition, étage…)" aria-label="Remarque">
+  <p class="oerr" id="oe" role="alert"></p><button class="btn wide" id="os" type="button">Valider la commande</button>
+  <a class="btn ghost wide owa" id="ow" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:none"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Je préfère commander sur WhatsApp</a></div></div>`:`<div class="df"><a class="btn wide" href="#catalogue" id="cc">Voir le catalogue</a></div>`}</aside>`;
   const close=()=>{layer.innerHTML='';document.removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
   $('#vl').onclick=close;$('#cx').onclick=close;$('#cx').focus();if($('#cc'))$('#cc').onclick=close;
   layer.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const id=b.dataset.q;cart[id]=(cart[id]||0)+ +b.dataset.d;if(cart[id]<=0)delete cart[id];if(cart[id]>20)cart[id]=20;saveCart();updCnt();openCart()});
   layer.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{delete cart[b.dataset.r];saveCart();updCnt();openCart()});
   if($('#ow')){const u=()=>{const l=items.map(([id,n])=>`• ${n} × ${CT(id)} (${MAD(CPR(id))})`).join('\n');
     const t=`Bonjour Nervina, je souhaite commander :\n${l}\nTotal : ${MAD(total())}\n\nNom : ${$('#on').value.trim()}\nTéléphone : ${$('#ot').value.trim()}\nVille : ${$('#ov').value.trim()}\nAdresse : ${$('#oa').value.trim()}`;
-    $('#ow').href=WAU(t)};['on','ot','ov','oa'].forEach(i=>$('#'+i).oninput=u);u()}
+    $('#ow').href=WAU(t)};['on','ot','ov','oa','om'].forEach(i=>$('#'+i).oninput=u);u();
+    $('#os').onclick=async()=>{const v=i=>$('#'+i).value.trim(),e=$('#oe');const nom=v('on'),tel=v('ot'),ville=v('ov'),adr=v('oa');
+     if(!nom||!ville||!adr||tel.replace(/\D/g,'').length<9){e.textContent='Merci d’indiquer votre nom, un numéro de téléphone valide, votre ville et votre adresse.';return}
+     e.textContent='';const b=$('#os');b.disabled=true;b.textContent='Envoi en cours…';
+     const lignes=items.map(([id,n])=>`${n} × ${CT(id)} – ${MAD(CPR(id)*n)}`).join('\n'),tt=total(),ref='N'+Date.now().toString(36).toUpperCase().slice(-6);
+     try{const r=await fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:`Nouvelle commande ${ref} – ${nom} – ${MAD(tt)}`,_template:'table',_captcha:'false','Référence':ref,'Client':nom,'Téléphone':tel,'Ville':ville,'Adresse':adr,'Remarque':v('om')||'—','Articles':lignes,'Total':MAD(tt),'Acompte 30 %':MAD(Math.round(tt*.3)),'Reste à la livraison':MAD(tt-Math.round(tt*.3)),'WhatsApp client':'https://wa.me/'+tel.replace(/\D/g,'').replace(/^0/,'212')})});
+      const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;
+      for(const k in cart)delete cart[k];saveCart();updCnt();
+      layer.querySelector('.db').innerHTML=`<div class="okbox" role="status"><b>Merci ${esc(nom.split(' ')[0])}, votre commande est envoyée.</b><p>Référence ${ref}. Nous vous appelons au ${esc(tel)} sous 24 h pour confirmer les détails et l’acompte de ${MAD(Math.round(tt*.3))}.</p><a class="btn ghost wide owa" href="${WAU(`Bonjour Nervina, je viens de passer la commande ${ref} sur le site.`)}" target="_blank" rel="noopener">${WA_ICON}Nous écrire sur WhatsApp</a></div>`;
+      layer.querySelector('.df').remove();
+     }catch(err){b.disabled=false;b.textContent='Valider la commande';e.textContent='L’envoi n’a pas abouti. Réessayez, ou commandez sur WhatsApp avec le bouton ci-dessous.'}}}
 }
 
 /* ---------- administration ---------- */
